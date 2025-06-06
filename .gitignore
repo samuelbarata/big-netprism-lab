@@ -3,3 +3,5 @@ venv
 configs/*
 *.yaml.bak
 clab-20_5
+output
+*.log
