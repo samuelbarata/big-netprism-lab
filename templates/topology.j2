@@ -1,0 +1,17 @@
+{% for client in clients %}
+    {{ client.name }}:
+      kind: linux
+      group: client
+      labels:
+        site: dc1
+        role: client
+      exec:
+        - ip link set dev eth1 address {{ client.mac }}
+        - ip address add {{ client.ip }} dev eth1
+{% endfor %}
+
+
+
+{% for client in clients %}
+  - endpoints: [{{ client.link }}]
+{% endfor %}

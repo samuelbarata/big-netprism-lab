@@ -1,0 +1,73 @@
+{% for link, ip in interfaces.items() %}
+{# # Leaf {{ link.split('/')[1] }} #}
+set / interface {{ link }} admin-state enable
+set / interface {{ link }} subinterface 0 admin-state enable
+set / interface {{ link }} subinterface 0 ip-mtu {{ mtu }}
+set / interface {{ link }} subinterface 0 ipv4 admin-state enable
+set / interface {{ link }} subinterface 0 ipv4 address {{ ip }}/{{ mask }}
+{% endfor %}
+
+{% for link, ip in system_int.items() %}
+{# # Leaf {{ link.split('/')[1] }} #}
+set / interface {{ link }} admin-state enable
+set / interface {{ link }} subinterface 0 admin-state enable
+set / interface {{ link }} subinterface 0 ipv4 admin-state enable
+set / interface {{ link }} subinterface 0 ipv4 address {{ ip }}/{{ system_mask }}
+{% endfor %}
+
+set / network-instance default ip-forwarding receive-ipv4-check false
+{% for link in system_int %}
+set / network-instance default interface {{ link }}.0
+{% endfor %}
+set / network-instance default interface system0.0
+
+set / network-instance default protocols bgp admin-state enable
+set / network-instance default protocols bgp autonomous-system {{ asn }}
+set / network-instance default protocols bgp router-id {{ system_int['system0'] }}
+set / network-instance default protocols bgp ebgp-default-policy import-reject-all false
+set / network-instance default protocols bgp ebgp-default-policy export-reject-all false
+set / network-instance default protocols bgp group eBGP export-policy [export-local]
+set / network-instance default protocols bgp group eBGP afi-safi ipv4-unicast admin-state enable
+set / network-instance default protocols bgp afi-safi ipv4-unicast admin-state enable
+set / network-instance default protocols bgp afi-safi ipv4-unicast multipath allow-multiple-as true
+set / network-instance default protocols bgp afi-safi ipv4-unicast multipath maximum-paths 64
+
+{% for neighbor, peer_as in bgp.items() %}
+{# # Leaf {{ link.split('/')[1] }} #}
+set / network-instance default protocols bgp neighbor {{ neighbor }} admin-state enable
+set / network-instance default protocols bgp neighbor {{ neighbor }} peer-as {{ peer_as }}
+set / network-instance default protocols bgp neighbor {{ neighbor }} peer-group eBGP
+{% endfor %}
+
+# iBGP config
+set / network-instance default protocols bgp group iBGP-overlay export-policy [all]
+set / network-instance default protocols bgp group iBGP-overlay import-policy [all]
+set / network-instance default protocols bgp group iBGP-overlay peer-as {{ overlay_asn }}
+set / network-instance default protocols bgp group iBGP-overlay afi-safi ipv4-unicast admin-state disable
+set / network-instance default protocols bgp group iBGP-overlay afi-safi evpn admin-state enable
+set / network-instance default protocols bgp group iBGP-overlay local-as as-number {{ overlay_asn }}
+set / network-instance default protocols bgp group iBGP-overlay timers minimum-advertisement-interval 1
+set / network-instance default protocols bgp group iBGP-overlay timers connect-retry 1
+
+{% for neighbor in bgp_overlay %}
+set / network-instance default protocols bgp neighbor {{ neighbor }}
+set / network-instance default protocols bgp neighbor {{ neighbor }} peer-group iBGP-overlay
+set / network-instance default protocols bgp neighbor {{ neighbor }} transport
+set / network-instance default protocols bgp neighbor {{ neighbor }} transport local-address {{ system_int['system0'] }}
+{% endfor %}
+
+# routing policy
+set / routing-policy
+set / routing-policy prefix-set local
+set / routing-policy prefix-set local prefix 172.17.11.0/24 mask-length-range 24..32
+set / routing-policy prefix-set local prefix 192.16.0.0/16 mask-length-range 16..32
+set / routing-policy prefix-set local prefix 10.0.0.0/16 mask-length-range 16..32
+set / routing-policy policy export-local
+set / routing-policy policy export-local statement 10
+set / routing-policy policy export-local statement 10 match
+set / routing-policy policy export-local statement 10 match prefix-set local
+set / routing-policy policy export-local statement 10 action
+set / routing-policy policy export-local statement 10 action policy-result accept
+set / routing-policy policy all
+set / routing-policy policy all default-action
+set / routing-policy policy all default-action policy-result accept
