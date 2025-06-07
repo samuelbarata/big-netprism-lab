@@ -33,6 +33,8 @@ node_list = config['topology']['nodes'].keys()
 max_leaf = 0
 max_spine = 0
 for node in node_list:
+    if not node.startswith('node'):
+        continue
     l = node.split('node')
     l = l[1].split('-')
     if l[0] == '1':
