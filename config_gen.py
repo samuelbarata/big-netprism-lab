@@ -81,6 +81,7 @@ for spine in range(1, max_spine + 1):
         asn=AS_UNDERLAY_START,
         overlay_asn=AS_OVERLAY,
         system_int={"system0": str(SPINE_OVERLAY_LIST[spine - 1])},
+        cluster_id=f"10.10.10.{spine}",
         bgp=bgp[f"node2-{spine}"],
     )
     # print(config)

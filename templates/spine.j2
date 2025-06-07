@@ -73,5 +73,5 @@ set / network-instance default protocols bgp group iBGP-overlay local-as as-numb
 set / network-instance default protocols bgp group iBGP-overlay timers
 set / network-instance default protocols bgp group iBGP-overlay timers minimum-advertisement-interval 1
 set / network-instance default protocols bgp group iBGP-overlay route-reflector client true
-set / network-instance default protocols bgp group iBGP-overlay route-reflector cluster-id 20.20.20.20
+set / network-instance default protocols bgp group iBGP-overlay route-reflector cluster-id {{ cluster_id }}
 set / network-instance default protocols bgp dynamic-neighbors accept match 0.0.0.0/0 peer-group iBGP-overlay
