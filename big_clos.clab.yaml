@@ -15,6 +15,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': yes
       startup-config: configs/node1-1.cfg
     node1-2:
       kind: nokia_srlinux
@@ -22,6 +25,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': yes
       startup-config: configs/node1-2.cfg
     node1-3:
       kind: nokia_srlinux
@@ -29,6 +35,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': no
       startup-config: configs/node1-3.cfg
     node1-4:
       kind: nokia_srlinux
@@ -36,6 +45,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': no
       startup-config: configs/node1-4.cfg
     node1-5:
       kind: nokia_srlinux
@@ -43,6 +55,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': no
       startup-config: configs/node1-5.cfg
     node1-6:
       kind: nokia_srlinux
@@ -50,6 +65,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': no
       startup-config: configs/node1-6.cfg
     node1-7:
       kind: nokia_srlinux
@@ -57,6 +75,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': no
       startup-config: configs/node1-7.cfg
     node1-8:
       kind: nokia_srlinux
@@ -64,6 +85,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': no
       startup-config: configs/node1-8.cfg
     node1-9:
       kind: nokia_srlinux
@@ -71,6 +95,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': no
       startup-config: configs/node1-9.cfg
     node1-10:
       kind: nokia_srlinux
@@ -78,6 +105,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': no
       startup-config: configs/node1-10.cfg
     node1-11:
       kind: nokia_srlinux
@@ -85,6 +115,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node1-11.cfg
     node1-12:
       kind: nokia_srlinux
@@ -92,6 +125,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node1-12.cfg
     node1-13:
       kind: nokia_srlinux
@@ -99,6 +135,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node1-13.cfg
     node1-14:
       kind: nokia_srlinux
@@ -106,6 +145,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node1-14.cfg
     node1-15:
       kind: nokia_srlinux
@@ -113,6 +155,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node1-15.cfg
     node1-16:
       kind: nokia_srlinux
@@ -120,6 +165,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node1-16.cfg
     node1-17:
       kind: nokia_srlinux
@@ -127,6 +175,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node1-17.cfg
     node1-18:
       kind: nokia_srlinux
@@ -134,6 +185,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node1-18.cfg
     node1-19:
       kind: nokia_srlinux
@@ -141,6 +195,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node1-19.cfg
     node1-20:
       kind: nokia_srlinux
@@ -148,6 +205,9 @@ topology:
       labels:
         role: leaf
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node1-20.cfg
     node2-1:
       kind: nokia_srlinux
@@ -155,6 +215,9 @@ topology:
       labels:
         role: spine
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node2-1.cfg
     node2-2:
       kind: nokia_srlinux
@@ -162,6 +225,9 @@ topology:
       labels:
         role: spine
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': yes
       startup-config: configs/node2-2.cfg
     node2-3:
       kind: nokia_srlinux
@@ -169,6 +235,9 @@ topology:
       labels:
         role: spine
         site: dc1
+        '20_5': yes
+        '10_2': yes
+        '2_1': no
       startup-config: configs/node2-3.cfg
     node2-4:
       kind: nokia_srlinux
@@ -176,6 +245,9 @@ topology:
       labels:
         role: spine
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node2-4.cfg
     node2-5:
       kind: nokia_srlinux
@@ -183,6 +255,9 @@ topology:
       labels:
         role: spine
         site: dc1
+        '20_5': yes
+        '10_2': no
+        '2_1': no
       startup-config: configs/node2-5.cfg
 
     client1:
