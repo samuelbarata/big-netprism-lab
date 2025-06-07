@@ -16,7 +16,7 @@ set / interface {{ link }} subinterface 0 ipv4 address {{ ip }}/{{ system_mask }
 {% endfor %}
 
 set / network-instance default ip-forwarding receive-ipv4-check false
-{% for link in system_int %}
+{% for link in interfaces %}
 set / network-instance default interface {{ link }}.0
 {% endfor %}
 set / network-instance default interface system0.0
