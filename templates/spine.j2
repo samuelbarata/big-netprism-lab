@@ -23,7 +23,7 @@ set / network-instance default interface system0.0
 
 # routing policy
 set / routing-policy prefix-set system_ip
-set / routing-policy prefix-set system_ip prefix 10.200.0.0/16 mask-length-range 16..32
+set / routing-policy prefix-set system_ip prefix 10.101.0.0/16 mask-length-range 16..32
 set / routing-policy policy all
 set / routing-policy policy all default-action
 set / routing-policy policy all default-action policy-result accept
