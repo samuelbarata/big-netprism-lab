@@ -68,8 +68,7 @@ set / routing-policy prefix-set local prefix 172.17.11.0/24 mask-length-range 24
 set / routing-policy prefix-set local prefix 192.16.0.0/16 mask-length-range 16..32
 set / routing-policy prefix-set local prefix 10.0.0.0/16 mask-length-range 16..32
 set / routing-policy prefix-set local prefix 10.100.0.0/16 mask-length-range 16..32
-set / routing-policy prefix-set local prefix 10.101.0.0/16 mask-length-range 16..32
-set / routing-policy prefix-set local prefix 10.102.0.0/16 mask-length-range 16..32
+set / routing-policy prefix-set local prefix 10.200.0.0/16 mask-length-range 16..32
 set / routing-policy policy export-local
 set / routing-policy policy export-local statement 10
 set / routing-policy policy export-local statement 10 match
@@ -79,32 +78,3 @@ set / routing-policy policy export-local statement 10 action policy-result accep
 set / routing-policy policy all
 set / routing-policy policy all default-action
 set / routing-policy policy all default-action policy-result accept
-
-# tunnel interface
-set / tunnel-interface vxlan1
-set / tunnel-interface vxlan1 vxlan-interface 1
-set / tunnel-interface vxlan1 vxlan-interface 1 type bridged
-set / tunnel-interface vxlan1 vxlan-interface 1 ingress
-set / tunnel-interface vxlan1 vxlan-interface 1 ingress vni 1
-
-# mac vrf
-set / network-instance vrf-1
-set / network-instance vrf-1 type mac-vrf
-set / network-instance vrf-1 admin-state enable
-set / network-instance vrf-1 interface ethernet-1/10.0
-set / network-instance vrf-1 vxlan-interface vxlan1.1
-
-set / network-instance vrf-1 protocols
-set / network-instance vrf-1 protocols bgp-evpn
-set / network-instance vrf-1 protocols bgp-evpn bgp-instance 1
-set / network-instance vrf-1 protocols bgp-evpn bgp-instance 1 admin-state enable
-set / network-instance vrf-1 protocols bgp-evpn bgp-instance 1 vxlan-interface vxlan1.1
-set / network-instance vrf-1 protocols bgp-evpn bgp-instance 1 evi 1
-set / network-instance vrf-1 protocols bgp-evpn bgp-instance 1 ecmp 4
-set / network-instance vrf-1 protocols bgp-vpn
-set / network-instance vrf-1 protocols bgp-vpn bgp-instance 1
-set / network-instance vrf-1 protocols bgp-vpn bgp-instance 1 route-target
-set / network-instance vrf-1 protocols bgp-vpn bgp-instance 1 route-target export-rt target:100:1
-set / network-instance vrf-1 protocols bgp-vpn bgp-instance 1 route-target import-rt target:100:1
-set / network-instance vrf-1 bridge-table proxy-arp dynamic-learning admin-state enable
-set / network-instance vrf-1 bridge-table proxy-arp admin-state enable
