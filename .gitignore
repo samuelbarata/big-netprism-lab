@@ -6,3 +6,5 @@ clab-20_5
 clab-48_6
 output
 *.log
+output*
+*.tar.gz
